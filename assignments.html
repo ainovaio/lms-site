@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignments</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Loader -->
+    <div class="loader-wrapper" id="loader">
+        <div class="loader">
+            <div class="loader-circle"></div>
+            <div class="loader-text">LMS</div>
+        </div>
+    </div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="logo-container">
+            <img src="images/logo.png" alt="DESIGNO Logo" class="logo">
+            <span class="logo-text">LMS</span>
+        </div>
+        
+        <nav class="nav-menu">
+            <a href="index.html" class="nav-item">
+                <i class="fas fa-th-large"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="assignments.html" class="nav-item active">
+                <i class="fas fa-clipboard-list"></i>
+                <span>Assignments</span>
+            </a>
+            <a href="schedule.html" class="nav-item">
+                <i class="fas fa-calendar-alt"></i>
+                <span>Schedule</span>
+            </a>
+            <a href="recordings.html" class="nav-item">
+                <i class="fas fa-video"></i>
+                <span>Recordings</span>
+            </a>
+            <a href="discussions.html" class="nav-item">
+                <i class="fas fa-comments"></i>
+                <span>Discussions</span>
+            </a>
+            <a href="classes.html" class="nav-item">
+                <i class="fas fa-chalkboard-teacher"></i>
+                <span>Classes</span>
+            </a>
+            <a href="payment.html" class="nav-item">
+                <i class="fas fa-chalkboard-teacher"></i>
+                <span>Payments</span>
+            </a>
+            <a href="courses.html" class="nav-item">
+                <i class="fas fa-book"></i>
+                <span>Courses</span>
+            </a>
+            <a href="settings.html" class="nav-item">
+                <i class="fas fa-cog"></i>
+                <span>Settings</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="header">
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <div class="search-bar">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search">
+            </div>
+
+            <div class="header-actions">
+                <button class="notification-btn">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge">3</span>
+                </button>
+
+                <!-- Notifications Dropdown -->
+                <div class="notifications-dropdown" id="notificationsDropdown">
+                    <div class="notifications-header">
+                        <h3>Notifications</h3>
+                        <button class="mark-read-btn">Mark all as read</button>
+                    </div>
+                    <div class="notifications-list">
+                        <div class="notification-item unread">
+                            <div class="notification-icon" style="background-color: var(--light-green);">
+                                <i class="fas fa-calendar-check" style="color: var(--primary-green);"></i>
+                            </div>
+                            <div class="notification-content">
+                                <h4>Class Starting Soon</h4>
+                                <p>UX Design Fundamentals starts in 30 minutes</p>
+                                <span class="notification-time">5 minutes ago</span>
+                            </div>
+                            <button class="notification-close">×</button>
+                        </div>
+
+                        <div class="notification-item unread">
+                            <div class="notification-icon" style="background-color: #FEF3C7;">
+                                <i class="fas fa-clipboard-list" style="color: #F59E0B;"></i>
+                            </div>
+                            <div class="notification-content">
+                                <h4>Assignment Due Tomorrow</h4>
+                                <p>UI/UX Research Methods assignment is due tomorrow at 11:59 PM</p>
+                                <span class="notification-time">2 hours ago</span>
+                            </div>
+                            <button class="notification-close">×</button>
+                        </div>
+
+                        <div class="notification-item unread">
+                            <div class="notification-icon" style="background-color: #DBEAFE;">
+                                <i class="fas fa-comment-dots" style="color: #3B82F6;"></i>
+                            </div>
+                            <div class="notification-content">
+                                <h4>New Discussion Reply</h4>
+                                <p>Prof. Anderson replied to your question in Product Design</p>
+                                <span class="notification-time">3 hours ago</span>
+                            </div>
+                            <button class="notification-close">×</button>
+                        </div>
+
+                        <div class="notification-item">
+                            <div class="notification-icon" style="background-color: #FCE7F3;">
+                                <i class="fas fa-star" style="color: #EC4899;"></i>
+                            </div>
+                            <div class="notification-content">
+                                <h4>Grade Posted</h4>
+                                <p>Your grade for Typography Principles: 9.2/10</p>
+                                <span class="notification-time">1 day ago</span>
+                            </div>
+                            <button class="notification-close">×</button>
+                        </div>
+
+                        <div class="notification-item">
+                            <div class="notification-icon" style="background-color: var(--light-green);">
+                                <i class="fas fa-video" style="color: var(--primary-green);"></i>
+                            </div>
+                            <div class="notification-content">
+                                <h4>New Recording Available</h4>
+                                <p>Visual Design and Branding - Lecture 5 is now available</p>
+                                <span class="notification-time">2 days ago</span>
+                            </div>
+                            <button class="notification-close">×</button>
+                        </div>
+                    </div>
+                    <div class="notifications-footer">
+                        <a href="#">View all notifications</a>
+                    </div>
+                </div>
+                
+                <div class="profile-menu">
+                    <img src="images/profile.webp" alt="Profile" class="profile-img" id="profileImg">
+                    <span class="profile-name">Hisham</span>
+                    <i class="fas fa-chevron-down"></i>
+                    
+                    <div class="profile-dropdown" id="profileDropdown">
+                        <div class="profile-info">
+                            <img src="images/profile.webp" alt="Profile">
+                            <div>
+                                <h4>Hisham Mohamed</h4>
+                                <p>hisham@gmail.com</p>
+                                <p class="admission-no">ADM-2024-1234</p>
+                                <p class="contact">+94 77 123 4567</p>
+                            </div>
+                        </div>
+                        <div class="dropdown-divider"></div>
+                        <a href="#" class="dropdown-item">
+                            <i class="fas fa-sign-out-alt"></i>
+                            <span>Logout</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Assignments Content -->
+        <div class="content">
+            <div class="page-header">
+                <h1>Assignments</h1>
+                <p>Manage and submit your course assignments</p>
+            </div>
+
+            <!-- Assignment Stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon pending">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>3</h3>
+                        <p>Pending Assignments</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon assignments">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>12</h3>
+                        <p>Completed</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon grade">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>8.7</h3>
+                        <p>Average Grade</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon" style="background-color: #FEE2E2; color: #EF4444;">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>1</h3>
+                        <p>Overdue</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Submit Assignment Section -->
+            <div class="submit-section">
+                <h2>Submit New Assignment</h2>
+                <div class="upload-area">
+                    <div class="upload-icon">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                    </div>
+                    <h3>Drag and drop files here</h3>
+                    <p>or click to browse (PDF, DOC, DOCX, ZIP - Max 10MB)</p>
+                </div>
+                <div class="form-group">
+                    <label>Assignment Title</label>
+                    <input type="text" placeholder="Enter assignment title">
+                </div>
+                <div class="form-group">
+                    <label>Comments</label>
+                    <textarea placeholder="Add any comments or notes"></textarea>
+                </div>
+                <button class="btn btn-primary">
+                    <i class="fas fa-paper-plane"></i> Submit Assignment
+                </button>
+            </div>
+
+            <!-- Assignments Grid -->
+            <h2 style="margin: 40px 0 20px;">All Assignments</h2>
+            <div class="assignments-grid">
+                <!-- Pending Assignment 1 -->
+                <div class="assignment-card">
+                    <div class="assignment-header">
+                        <span class="assignment-status pending">Pending</span>
+                    </div>
+                    <h3 class="assignment-title">UI/UX Research Methods</h3>
+                    <div class="assignment-meta">
+                        <div class="assignment-meta-item">
+                            <i class="fas fa-book"></i>
+                            <span>Product Design Course</span>
+                        </div>
+                        <div class="assignment-meta-item">
+                            <i class="fas fa-calendar"></i>
+                            <span>Due: June 25, 2024</span>
+                        </div>
+                        <div class="assignment-meta-item">
+                            <i class="fas fa-trophy"></i>
+                            <span>Points: 100</span>
+                        </div>
+                    </div>
+                    <div class="assignment-actions">
+                        <button class="btn btn-primary">Start Assignment</button>
+                        <button class="btn btn-secondary">View Details</button>
+                    </div>
+                </div>
+
+                <!-- Pending Assignment 2 -->
+                <div class="assignment-card">
+                    <div class="assignment-header">
+                        <span class="assignment-status pending">Pending</span>
+                    </div>
+                    <h3 class="assignment-title">Wireframing Exercise</h3>
+                    <div class="assignment-meta">
+                        <div class="assignment-meta-item">
+                            <i class="fas fa-book"></i>
+                            <span>UX Design Fundamentals</span>
+                        </div>
+                        <div class="assignment-meta-item">
+                            <i class="fas fa-calendar"></i>
+                            <span>Due: June 28, 2024</span>
+                        </div>
+                        <div class="assignment-meta-item">
+                            <i class="fas fa-trophy"></i>
+                            <span>Points: 80</span>
+                        </div>
+                    </div>
+                    <div class="assignment-actions">
+                        <button class="btn btn-primary">Start Assignment</button>
+                        <button class="btn btn-secondary">View Details</button>
+                    </div>
+                </div>
+
+                <!-- Overdue Assignment -->
+                <div class="assignment-card">
+                    <div class="assignment-header">
+                        <span class="assignment-status overdue">Overdue</span>
+                    </div>
+                    <h3 class="assignment-title">Color Theory Analysis</h3>
+                    <div class="assignment-meta">
+                        <div class="assignment-meta-item">
+                            <i class="fas fa-book"></i>
+                            <span>Visual Design</span>
+                        </div>
+                        <div class="assignment-meta-item">
+                            <i class="fas fa-calendar"></i>
+                            <span>Due: June 15, 2024</span>
+                        </div>
+                        <div class="assignment-meta-item">
+                            <i class="fas fa-trophy"></i>
+                            <span>Points: 50</span>
+                        </div>
+                    </div>
+                    <div class="assignment-actions">
+                        <button class="btn btn-primary" style="background-color: #EF4444;">Submit Now</button>
+                        <button class="btn btn-secondary">View Details</button>
+                    </div>
+                </div>
+
+                <!-- Completed Assignments -->
+                <div class="assignment-card">
+                    <div class="assignment-header">
+                        <span class="assignment-status completed">Completed</span>
+                    </div>
+                    <h3 class="assignment-title">Typography Principles</h3>
+                    <div class="assignment-meta">
+                        <div class="assignment-meta-item">
+                            <i class="fas fa-book"></i>
+                            <span>Design Basics</span>
+                        </div>
+                        <div class="assignment-meta-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Submitted: June 10, 2024</span>
+                        </div>
+                        <div class="assignment-meta-item">
+                            <i class="fas fa-star"></i>
+                            <span>Grade: 9.2/10</span>
+                        </div>
+                    </div>
+                    <div class="assignment-actions">
+                        <button class="btn btn-secondary">View Feedback</button>
+                    </div>
+                </div>
+
+                <div class="assignment-card">
+                    <div class="assignment-header">
+                        <span class="assignment-status completed">Completed</span>
+                    </div>
+                    <h3 class="assignment-title">User Persona Creation</h3>
+                    <div class="assignment-meta">
+                        <div class="assignment-meta-item">
+                            <i class="fas fa-book"></i>
+                            <span>UX Research</span>
+                        </div>
+                        <div class="assignment-meta-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Submitted: June 8, 2024</span>
+                        </div>
+                        <div class="assignment-meta-item">
+                            <i class="fas fa-star"></i>
+                            <span>Grade: 8.8/10</span>
+                        </div>
+                    </div>
+                    <div class="assignment-actions">
+                        <button class="btn btn-secondary">View Feedback</button>
+                    </div>
+                </div>
+
+                <div class="assignment-card">
+                    <div class="assignment-header">
+                        <span class="assignment-status completed">Completed</span>
+                    </div>
+                    <h3 class="assignment-title">Design System Documentation</h3>
+                    <div class="assignment-meta">
+                        <div class="assignment-meta-item">
+                            <i class="fas fa-book"></i>
+                            <span>Advanced UI Design</span>
+                        </div>
+                        <div class="assignment-meta-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Submitted: June 5, 2024</span>
+                        </div>
+                        <div class="assignment-meta-item">
+                            <i class="fas fa-star"></i>
+                            <span>Grade: 9.5/10</span>
+                        </div>
+                    </div>
+                    <div class="assignment-actions">
+                        <button class="btn btn-secondary">View Feedback</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

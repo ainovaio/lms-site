@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Schedule</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Loader -->
+    <div class="loader-wrapper" id="loader">
+        <div class="loader">
+            <div class="loader-circle"></div>
+            <div class="loader-text"></div>
+        </div>
+    </div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="logo-container">
+            <img src="images/logo.png" alt="DESIGNO Logo" class="logo">
+            <span class="logo-text">LMS</span>
+        </div>
+        
+        <nav class="nav-menu">
+            <a href="index.html" class="nav-item">
+                <i class="fas fa-th-large"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="assignments.html" class="nav-item">
+                <i class="fas fa-clipboard-list"></i>
+                <span>Assignments</span>
+            </a>
+            <a href="schedule.html" class="nav-item active">
+                <i class="fas fa-calendar-alt"></i>
+                <span>Schedule</span>
+            </a>
+            <a href="recordings.html" class="nav-item">
+                <i class="fas fa-video"></i>
+                <span>Recordings</span>
+            </a>
+            <a href="discussions.html" class="nav-item">
+                <i class="fas fa-comments"></i>
+                <span>Discussions</span>
+            </a>
+            <a href="payment.html" class="nav-item">
+                <i class="fas fa-chalkboard-teacher"></i>
+                <span>Payments</span>
+            </a>
+            <a href="classes.html" class="nav-item">
+                <i class="fas fa-chalkboard-teacher"></i>
+                <span>Classes</span>
+            </a>
+            <a href="courses.html" class="nav-item">
+                <i class="fas fa-book"></i>
+                <span>Courses</span>
+            </a>
+            <a href="settings.html" class="nav-item">
+                <i class="fas fa-cog"></i>
+                <span>Settings</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="header">
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <div class="search-bar">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search">
+            </div>
+
+            <div class="header-actions">
+                <button class="notification-btn" id="notificationBtn">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge">3</span>
+                </button>
+
+                <!-- Notifications Dropdown -->
+                <div class="notifications-dropdown" id="notificationsDropdown">
+                    <div class="notifications-header">
+                        <h3>Notifications</h3>
+                        <button class="mark-read-btn">Mark all as read</button>
+                    </div>
+                    <div class="notifications-list">
+                        <div class="notification-item unread">
+                            <div class="notification-icon" style="background-color: var(--light-green);">
+                                <i class="fas fa-calendar-check" style="color: var(--primary-green);"></i>
+                            </div>
+                            <div class="notification-content">
+                                <h4>Class Starting Soon</h4>
+                                <p>UX Design Fundamentals starts in 30 minutes</p>
+                                <span class="notification-time">5 minutes ago</span>
+                            </div>
+                            <button class="notification-close">×</button>
+                        </div>
+
+                        <div class="notification-item unread">
+                            <div class="notification-icon" style="background-color: #FEF3C7;">
+                                <i class="fas fa-clipboard-list" style="color: #F59E0B;"></i>
+                            </div>
+                            <div class="notification-content">
+                                <h4>Assignment Due Tomorrow</h4>
+                                <p>UI/UX Research Methods assignment is due tomorrow at 11:59 PM</p>
+                                <span class="notification-time">2 hours ago</span>
+                            </div>
+                            <button class="notification-close">×</button>
+                        </div>
+
+                        <div class="notification-item unread">
+                            <div class="notification-icon" style="background-color: #DBEAFE;">
+                                <i class="fas fa-comment-dots" style="color: #3B82F6;"></i>
+                            </div>
+                            <div class="notification-content">
+                                <h4>New Discussion Reply</h4>
+                                <p>Prof. Anderson replied to your question in Product Design</p>
+                                <span class="notification-time">3 hours ago</span>
+                            </div>
+                            <button class="notification-close">×</button>
+                        </div>
+
+                        <div class="notification-item">
+                            <div class="notification-icon" style="background-color: #FCE7F3;">
+                                <i class="fas fa-star" style="color: #EC4899;"></i>
+                            </div>
+                            <div class="notification-content">
+                                <h4>Grade Posted</h4>
+                                <p>Your grade for Typography Principles: 9.2/10</p>
+                                <span class="notification-time">1 day ago</span>
+                            </div>
+                            <button class="notification-close">×</button>
+                        </div>
+
+                        <div class="notification-item">
+                            <div class="notification-icon" style="background-color: var(--light-green);">
+                                <i class="fas fa-video" style="color: var(--primary-green);"></i>
+                            </div>
+                            <div class="notification-content">
+                                <h4>New Recording Available</h4>
+                                <p>Visual Design and Branding - Lecture 5 is now available</p>
+                                <span class="notification-time">2 days ago</span>
+                            </div>
+                            <button class="notification-close">×</button>
+                        </div>
+                    </div>
+                    <div class="notifications-footer">
+                        <a href="#">View all notifications</a>
+                    </div>
+                </div>
+                
+                <div class="profile-menu">
+                    <img src="images/profile.webp" alt="Profile" class="profile-img" id="profileImg">
+                    <span class="profile-name">Hisham</span>
+                    <i class="fas fa-chevron-down"></i>
+                    
+                    <div class="profile-dropdown" id="profileDropdown">
+                        <div class="profile-info">
+                            <img src="images/profile.webp" alt="Profile">
+                            <div>
+                                <h4>Hisham Mohamed</h4>
+                                <p class="profile-detail"><i class="fas fa-envelope"></i> hisham@gmail.com</p>
+                                <p class="profile-detail"><i class="fas fa-id-card"></i> ADM-2024-1234</p>
+                                <p class="profile-detail"><i class="fas fa-phone"></i> +94 77 123 4567</p>
+                            </div>
+                        </div>
+                        <div class="dropdown-divider"></div>
+                        <a href="settings.html" class="dropdown-item">
+                            <i class="fas fa-user-cog"></i>
+                            <span>Account Settings</span>
+                        </a>
+                        <a href="#" class="dropdown-item" id="logoutBtn">
+                            <i class="fas fa-sign-out-alt"></i>
+                            <span>Logout</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Schedule Content -->
+        <div class="content">
+            <div class="page-header">
+                <h1>Schedule</h1>
+                <p>Manage your classes and events</p>
+            </div>
+
+            <div class="schedule-container">
+                <!-- Large Calendar -->
+                <div class="calendar-large">
+                    <div class="calendar-header">
+                        <button class="calendar-nav" id="prevMonthLarge"><i class="fas fa-chevron-left"></i></button>
+                        <h3 id="currentMonthLarge">June 2024</h3>
+                        <button class="calendar-nav" id="nextMonthLarge"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                    <div class="calendar-grid" id="calendarLarge"></div>
+
+                    <!-- Today's Schedule -->
+                    <div style="margin-top: 32px;">
+                        <h3 style="font-size: 18px; font-weight: 600; color: var(--gray-900); margin-bottom: 20px;">Today's Schedule</h3>
+                        <div style="display: flex; flex-direction: column; gap: 12px;">
+                            <div class="schedule-event" style="border-left: 4px solid var(--primary-green);">
+                                <div style="display: flex; justify-content: space-between; align-items: start;">
+                                    <div>
+                                        <h4 style="font-size: 15px; font-weight: 600; color: var(--gray-900); margin-bottom: 4px;">UX Design Fundamentals</h4>
+                                        <p style="font-size: 13px; color: var(--gray-600); margin-bottom: 8px;">Prof. Anderson • Room 204</p>
+                                        <div style="display: flex; gap: 16px; font-size: 13px; color: var(--gray-600);">
+                                            <span><i class="fas fa-clock"></i> 9:00 AM - 11:00 AM</span>
+                                            <span><i class="fas fa-users"></i> 45 students</span>
+                                        </div>
+                                    </div>
+                                    <button class="btn btn-primary" style="padding: 8px 16px; font-size: 13px;">
+                                        <i class="fas fa-video"></i> Join
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="schedule-event" style="border-left: 4px solid #3B82F6;">
+                                <div style="display: flex; justify-content: space-between; align-items: start;">
+                                    <div>
+                                        <h4 style="font-size: 15px; font-weight: 600; color: var(--gray-900); margin-bottom: 4px;">Product Design Workshop</h4>
+                                        <p style="font-size: 13px; color: var(--gray-600); margin-bottom: 8px;">Sarah Miller • Lab 3</p>
+                                        <div style="display: flex; gap: 16px; font-size: 13px; color: var(--gray-600);">
+                                            <span><i class="fas fa-clock"></i> 2:00 PM - 4:00 PM</span>
+                                            <span><i class="fas fa-users"></i> 30 students</span>
+                                        </div>
+                                    </div>
+                                    <button class="btn btn-secondary" style="padding: 8px 16px; font-size: 13px;">
+                                        <i class="fas fa-bell"></i> Remind
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="schedule-event" style="border-left: 4px solid #EC4899;">
+                                <div style="display: flex; justify-content: space-between; align-items: start;">
+                                    <div>
+                                        <h4 style="font-size: 15px; font-weight: 600; color: var(--gray-900); margin-bottom: 4px;">Visual Design Review</h4>
+                                        <p style="font-size: 13px; color: var(--gray-600); margin-bottom: 8px;">David Chen • Online</p>
+                                        <div style="display: flex; gap: 16px; font-size: 13px; color: var(--gray-600);">
+                                            <span><i class="fas fa-clock"></i> 5:30 PM - 6:30 PM</span>
+                                            <span><i class="fas fa-users"></i> 20 students</span>
+                                        </div>
+                                    </div>
+                                    <button class="btn btn-secondary" style="padding: 8px 16px; font-size: 13px;">
+                                        <i class="fas fa-bell"></i> Remind
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reminders Panel -->
+                <div class="reminders-panel">
+                    <div style="background-color: var(--white); border-radius: 12px; padding: 24px; box-shadow: var(--shadow); margin-bottom: 20px;">
+                        <h3 style="font-size: 18px; font-weight: 600; color: var(--gray-900); margin-bottom: 20px;">Upcoming Events</h3>
+                        
+                        <div class="reminder-card" style="border-left-color: var(--primary-green); margin-bottom: 16px;">
+                            <div class="reminder-time">Tomorrow, 10:00 AM</div>
+                            <div class="reminder-title">Design System Basics</div>
+                            <div class="reminder-description">Lecture on component libraries and design tokens</div>
+                            <button class="btn btn-secondary" style="width: 100%; margin-top: 12px; padding: 8px; font-size: 13px;">
+                                <i class="fas fa-calendar-plus"></i> Add to Calendar
+                            </button>
+                        </div>
+
+                        <div class="reminder-card" style="border-left-color: #3B82F6; margin-bottom: 16px;">
+                            <div class="reminder-time">Jun 12, 3:00 PM</div>
+                            <div class="reminder-title">Assignment Deadline</div>
+                            <div class="reminder-description">Wireframing Exercise submission due</div>
+                            <button class="btn btn-secondary" style="width: 100%; margin-top: 12px; padding: 8px; font-size: 13px;">
+                                <i class="fas fa-tasks"></i> View Assignment
+                            </button>
+                        </div>
+
+                        <div class="reminder-card" style="border-left-color: #F59E0B; margin-bottom: 16px;">
+                            <div class="reminder-time">Jun 15, 9:00 AM</div>
+                            <div class="reminder-title">Midterm Examination</div>
+                            <div class="reminder-description">Product Design Course - Chapters 1-5</div>
+                            <button class="btn btn-secondary" style="width: 100%; margin-top: 12px; padding: 8px; font-size: 13px;">
+                                <i class="fas fa-book"></i> Study Materials
+                            </button>
+                        </div>
+
+                        <div class="reminder-card" style="border-left-color: #EC4899;">
+                            <div class="reminder-time">Jun 20, 2:00 PM</div>
+                            <div class="reminder-title">Guest Lecture</div>
+                            <div class="reminder-description">Industry expert on UX trends 2024</div>
+                            <button class="btn btn-secondary" style="width: 100%; margin-top: 12px; padding: 8px; font-size: 13px;">
+                                <i class="fas fa-info-circle"></i> More Info
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div style="background-color: var(--white); border-radius: 12px; padding: 24px; box-shadow: var(--shadow);">
+                        <h3 style="font-size: 18px; font-weight: 600; color: var(--gray-900); margin-bottom: 20px;">Quick Actions</h3>
+                        <div style="display: flex; flex-direction: column; gap: 12px;">
+                            <button class="btn btn-primary" style="width: 100%; justify-content: center;">
+                                <i class="fas fa-plus-circle"></i> Add New Event
+                            </button>
+                            <button class="btn btn-secondary" style="width: 100%; justify-content: center;">
+                                <i class="fas fa-download"></i> Export Schedule
+                            </button>
+                            <button class="btn btn-secondary" style="width: 100%; justify-content: center;">
+                                <i class="fas fa-sync"></i> Sync Calendar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Generate large calendar
+        function generateLargeCalendar() {
+            const calendar = document.getElementById('calendarLarge');
+            if (!calendar) return;
+
+            const today = new Date();
+            const currentMonth = today.getMonth();
+            const currentYear = today.getFullYear();
+            
+            const monthNames = ['January', 'February', 'March', 'April', 'May', 'June',
+                'July', 'August', 'September', 'October', 'November', 'December'];
+            
+            const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+            const firstDay = new Date(currentYear, currentMonth, 1).getDay();
+            
+            document.getElementById('currentMonthLarge').textContent = `${monthNames[currentMonth]} ${currentYear}`;
+            
+            calendar.innerHTML = '';
+            
+            const dayHeaders = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+            dayHeaders.forEach(day => {
+                const dayHeader = document.createElement('div');
+                dayHeader.className = 'calendar-day header';
+                dayHeader.textContent = day;
+                calendar.appendChild(dayHeader);
+            });
+            
+            for (let i = 0; i < firstDay; i++) {
+                const emptyDay = document.createElement('div');
+                emptyDay.className = 'calendar-day';
+                calendar.appendChild(emptyDay);
+            }
+            
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dayElement = document.createElement('div');
+                dayElement.className = 'calendar-day date';
+                dayElement.textContent = day;
+                
+                if (day === today.getDate() && currentMonth === today.getMonth()) {
+                    dayElement.classList.add('today');
+                }
+                
+                if ([9, 10, 12, 15, 20, 25].includes(day)) {
+                    dayElement.classList.add('has-event');
+                }
+                
+                dayElement.addEventListener('click', () => {
+                    document.querySelectorAll('.calendar-day.date').forEach(d => d.classList.remove('selected'));
+                    dayElement.classList.add('selected');
+                    showNotification(`Selected date: ${monthNames[currentMonth]} ${day}, ${currentYear}`);
+                });
+                
+                calendar.appendChild(dayElement);
+            }
+        }
+
+        window.addEventListener('load', generateLargeCalendar);
+    </script>
+</body>
+</html>

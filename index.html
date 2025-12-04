@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LMS - Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Loader -->
+    <div class="loader-wrapper" id="loader">
+        <div class="loader">
+            <div class="loader-circle"></div>
+            <div class="loader-text">LMS</div>
+        </div>
+    </div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="logo-container">
+            <img src="images/logo.png" alt="DESIGNO Logo" class="logo">
+            <span class="logo-text">LMS</span>
+        </div>
+        
+        <nav class="nav-menu">
+            <a href="index.html" class="nav-item active">
+                <i class="fas fa-th-large"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="assignments.html" class="nav-item">
+                <i class="fas fa-clipboard-list"></i>
+                <span>Assignments</span>
+            </a>
+            <a href="schedule.html" class="nav-item">
+                <i class="fas fa-calendar-alt"></i>
+                <span>Schedule</span>
+            </a>
+            <a href="recordings.html" class="nav-item">
+                <i class="fas fa-video"></i>
+                <span>Recordings</span>
+            </a>
+            <a href="discussions.html" class="nav-item">
+                <i class="fas fa-comments"></i>
+                <span>Discussions</span>
+            </a>
+            <a href="classes.html" class="nav-item">
+                <i class="fas fa-chalkboard-teacher"></i>
+                <span>Classes</span>
+            </a>
+            <a href="payment.html" class="nav-item">
+                <i class="fas fa-chalkboard-teacher"></i>
+                <span>Payments</span>
+            </a>
+            <a href="courses.html" class="nav-item">
+                <i class="fas fa-book"></i>
+                <span>Courses</span>
+            </a>
+            <a href="settings.html" class="nav-item">
+                <i class="fas fa-cog"></i>
+                <span>Settings</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="header">
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <div class="search-bar">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search">
+            </div>
+
+            <div class="header-actions">
+                <button class="notification-btn" id="notificationBtn">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge">3</span>
+                </button>
+
+                <!-- Notifications Dropdown -->
+                <div class="notifications-dropdown" id="notificationsDropdown">
+                    <div class="notifications-header">
+                        <h3>Notifications</h3>
+                        <button class="mark-read-btn">Mark all as read</button>
+                    </div>
+                    <div class="notifications-list">
+                        <div class="notification-item unread">
+                            <div class="notification-icon" style="background-color: var(--light-green);">
+                                <i class="fas fa-calendar-check" style="color: var(--primary-green);"></i>
+                            </div>
+                            <div class="notification-content">
+                                <h4>Class Starting Soon</h4>
+                                <p>UX Design Fundamentals starts in 30 minutes</p>
+                                <span class="notification-time">5 minutes ago</span>
+                            </div>
+                            <button class="notification-close">×</button>
+                        </div>
+
+                        <div class="notification-item unread">
+                            <div class="notification-icon" style="background-color: #FEF3C7;">
+                                <i class="fas fa-clipboard-list" style="color: #F59E0B;"></i>
+                            </div>
+                            <div class="notification-content">
+                                <h4>Assignment Due Tomorrow</h4>
+                                <p>UI/UX Research Methods assignment is due tomorrow at 11:59 PM</p>
+                                <span class="notification-time">2 hours ago</span>
+                            </div>
+                            <button class="notification-close">×</button>
+                        </div>
+
+                        <div class="notification-item unread">
+                            <div class="notification-icon" style="background-color: #DBEAFE;">
+                                <i class="fas fa-comment-dots" style="color: #3B82F6;"></i>
+                            </div>
+                            <div class="notification-content">
+                                <h4>New Discussion Reply</h4>
+                                <p>Prof. Anderson replied to your question in Product Design</p>
+                                <span class="notification-time">3 hours ago</span>
+                            </div>
+                            <button class="notification-close">×</button>
+                        </div>
+
+                        <div class="notification-item">
+                            <div class="notification-icon" style="background-color: #FCE7F3;">
+                                <i class="fas fa-star" style="color: #EC4899;"></i>
+                            </div>
+                            <div class="notification-content">
+                                <h4>Grade Posted</h4>
+                                <p>Your grade for Typography Principles: 9.2/10</p>
+                                <span class="notification-time">1 day ago</span>
+                            </div>
+                            <button class="notification-close">×</button>
+                        </div>
+
+                        <div class="notification-item">
+                            <div class="notification-icon" style="background-color: var(--light-green);">
+                                <i class="fas fa-video" style="color: var(--primary-green);"></i>
+                            </div>
+                            <div class="notification-content">
+                                <h4>New Recording Available</h4>
+                                <p>Visual Design and Branding - Lecture 5 is now available</p>
+                                <span class="notification-time">2 days ago</span>
+                            </div>
+                            <button class="notification-close">×</button>
+                        </div>
+                    </div>
+                    <div class="notifications-footer">
+                        <a href="#">View all notifications</a>
+                    </div>
+                </div>
+                
+                <div class="profile-menu">
+                    <img src="images/profile.webp" alt="Profile" class="profile-img" id="profileImg">
+                    <span class="profile-name">Hisham</span>
+                    <i class="fas fa-chevron-down"></i>
+                    
+                    <div class="profile-dropdown" id="profileDropdown">
+                        <div class="profile-info">
+                            <img src="images/profile.webp" alt="Profile">
+                            <div>
+                                <h4>Hisham Mohamed</h4>
+                                <p class="profile-detail"><i class="fas fa-envelope"></i> hisham@gmail.com</p>
+                                <p class="profile-detail"><i class="fas fa-id-card"></i> ADM-2024-1234</p>
+                                <p class="profile-detail"><i class="fas fa-phone"></i> +94 77 123 4567</p>
+                            </div>
+                        </div>
+                        <div class="dropdown-divider"></div>
+                        <a href="settings.html" class="dropdown-item">
+                            <i class="fas fa-user-cog"></i>
+                            <span>Account Settings</span>
+                        </a>
+                        <a href="#" class="dropdown-item" id="logoutBtn">
+                            <i class="fas fa-sign-out-alt"></i>
+                            <span>Logout</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard Content -->
+        <div class="content">
+            <div class="welcome-section">
+                <h1>Hello Hisham 👋</h1>
+                <p>Let's learn something new today!</p>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon attendance">
+                        <i class="fas fa-user-check"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>92%</h3>
+                        <p>Attendance Rate</p>
+                        <div class="stat-trend up">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>+5% from last month</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon assignments">
+                        <i class="fas fa-clipboard-check"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>12/15</h3>
+                        <p>Assignments Completed</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 80%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon grade">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>8.966</h3>
+                        <p>Overall Grade</p>
+                        <div class="stat-trend up">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>Excellent Performance</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon payment">
+                        <i class="fas fa-credit-card"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>$2,450</h3>
+                        <p>Payment Status</p>
+                        <div class="payment-status paid">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Up to date</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Dashboard Grid -->
+            <div class="dashboard-grid">
+                <!-- Recent Course -->
+                <div class="card course-card">
+                    <div class="card-header">
+                        <h2>Recent Enrolled Course</h2>
+                    </div>
+                    <div class="course-content">
+                        <div class="course-icon">
+                            <i class="fas fa-pencil-ruler"></i>
+                        </div>
+                        <div class="course-info">
+                            <h3>Product Design Course</h3>
+                            <div class="course-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 65%"></div>
+                                </div>
+                                <span class="progress-text">14/30 class</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="course-content">
+                        <div class="course-icon">
+                            <i class="fas fa-pencil-ruler"></i>
+                        </div>
+                        <div class="course-info">
+                            <h3>Devops Course</h3>
+                            <div class="course-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 65%"></div>
+                                </div>
+                                <span class="progress-text">12/40 class</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="course-content">
+                        <div class="course-icon">
+                            <i class="fas fa-pencil-ruler"></i>
+                        </div>
+                        <div class="course-info">
+                            <h3>UIUX Course</h3>
+                            <div class="course-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 65%"></div>
+                                </div>
+                                <span class="progress-text">7/30 class</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Your Resources -->
+                <div class="card resources-card">
+                    <div class="card-header">
+                        <h2>Your Resources</h2>
+                        <a href="resources.html" class="see-more">see more</a>
+                    </div>
+                    <div class="resources-list">
+                        <div class="resource-item">
+                            <div class="resource-icon pdf">
+                                <i class="fas fa-file-pdf"></i>
+                            </div>
+                            <div class="resource-info">
+                                <h4>Auto-layout.pdf</h4>
+                                <p>6.5 MB</p>
+                            </div>
+                            <a href="#" class="resource-action">Download</a>
+                        </div>
+                        <div class="resource-item">
+                            <div class="resource-icon image">
+                                <i class="fas fa-file-image"></i>
+                            </div>
+                            <div class="resource-info">
+                                <h4>Design_Tips.png</h4>
+                                <p>576 KB</p>
+                            </div>
+                            <a href="#" class="resource-action">Download</a>
+                        </div>
+                        <div class="resource-item">
+                            <div class="resource-icon file">
+                                <i class="fas fa-file-alt"></i>
+                            </div>
+                            <div class="resource-info">
+                                <h4>Basics_Of_UI.fig</h4>
+                                <p>2.5 MB</p>
+                            </div>
+                            <a href="#" class="resource-action">Download</a>
+                        </div>
+                        <div class="resource-item">
+                            <div class="resource-icon pdf">
+                                <i class="fas fa-file-pdf"></i>
+                            </div>
+                            <div class="resource-info">
+                                <h4>Basics_Of_Web.fig</h4>
+                                <p>4.5 MB</p>
+                            </div>
+                            <a href="#" class="resource-action">Download</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hours Spent Chart -->
+                <div class="card chart-card">
+                    <div class="card-header">
+                        <h2>Hours Spent</h2>
+                    </div>
+                    <div class="chart-legend">
+                        <div class="legend-item">
+                            <span class="legend-color study"></span>
+                            <span>Study</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color test"></span>
+                            <span>Online Test</span>
+                        </div>
+                    </div>
+                    <div class="performance-gauge">
+                        <svg viewBox="0 0 200 200" class="gauge-svg">
+                            <circle cx="100" cy="100" r="80" class="gauge-bg"></circle>
+                            <circle cx="100" cy="100" r="80" class="gauge-fill" style="stroke-dasharray: 452; stroke-dashoffset: 90;"></circle>
+                        </svg>
+                        <div class="gauge-center">
+                            <i>08</i>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Performance -->
+                <div class="card performance-card">
+                    <div class="card-header">
+                        <h2>Performance</h2>
+                        <select class="filter-select">
+                            <option>Monthly</option>
+                            <option>Weekly</option>
+                            <option>Yearly</option>
+                        </select>
+                    </div>
+                    <div class="performance-gauge">
+                        <svg viewBox="0 0 200 200" class="gauge-svg">
+                            <circle cx="100" cy="100" r="80" class="gauge-bg"></circle>
+                            <circle cx="100" cy="100" r="80" class="gauge-fill" style="stroke-dasharray: 452; stroke-dashoffset: 90;"></circle>
+                        </svg>
+                        <div class="gauge-center">
+                            <i class="fas fa-clipboard-check"></i>
+                        </div>
+                    </div>
+                    <div class="grade-display">
+                        <p>Your Grade</p>
+                        <h2>8.966</h2>
+                    </div>
+                    <div class="performance-legend">
+                        <div class="legend-item">
+                            <span class="legend-dot"></span>
+                            <span>Assignment Submission Performance</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- To-do List -->
+                <div class="card todo-card">
+                    <div class="card-header">
+                        <h2>To do List</h2>
+                    </div>
+                    <div class="todo-list">
+                        <div class="todo-item">
+                            <input type="checkbox" id="todo1">
+                            <label for="todo1">
+                                <span class="todo-text">Human Interaction Designs</span>
+                                <span class="todo-date">Tuesday, 30 June 2024</span>
+                            </label>
+                        </div>
+                        <div class="todo-item">
+                            <input type="checkbox" id="todo2">
+                            <label for="todo2">
+                                <span class="todo-text">Design system Basics</span>
+                                <span class="todo-date">Monday, 24 June 2024</span>
+                            </label>
+                        </div>
+                        <div class="todo-item">
+                            <input type="checkbox" id="todo3" checked>
+                            <label for="todo3">
+                                <span class="todo-text">Introduction to UI</span>
+                                <span class="todo-date">Friday, 10 June 2024</span>
+                            </label>
+                        </div>
+                        <div class="todo-item">
+                            <input type="checkbox" id="todo4" checked>
+                            <label for="todo4">
+                                <span class="todo-text">Basics of Figma</span>
+                                <span class="todo-date">Friday, 05 June 2024</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Calendar -->
+                <div class="card calendar-card">
+                    <div class="calendar-header">
+                        <button class="calendar-nav" id="prevMonth"><i class="fas fa-chevron-left"></i></button>
+                        <h3 id="currentMonth">June 2024</h3>
+                        <button class="calendar-nav" id="nextMonth"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                    <div class="calendar-grid" id="calendar"></div>
+                </div>
+            </div>
+
+            <!-- Recent Classes & Upcoming Lessons -->
+            <div class="bottom-section">
+                <div class="card classes-card">
+                    <div class="card-header">
+                        <h2>Recent enrolled classes</h2>
+                        <div class="header-actions">
+                            <button class="filter-btn">All</button>
+                            <button class="search-btn"><i class="fas fa-search"></i></button>
+                        </div>
+                    </div>
+                    <div class="classes-list">
+                        <div class="class-item">
+                            <div class="class-icon ux">
+                                <i class="fas fa-palette"></i>
+                            </div>
+                            <div class="class-info">
+                                <h3>User Experience (UX) Design</h3>
+                                <div class="class-meta">
+                                    <span><i class="fas fa-clock"></i> 5:30hrs</span>
+                                    <span><i class="fas fa-book"></i> 05 Lessons</span>
+                                    <span><i class="fas fa-clipboard-check"></i> Assignments</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="class-item">
+                            <div class="class-icon visual">
+                                <i class="fas fa-paint-brush"></i>
+                            </div>
+                            <div class="class-info">
+                                <h3>Visual Design and Branding</h3>
+                                <div class="class-meta">
+                                    <span><i class="fas fa-clock"></i> 4:00hrs</span>
+                                    <span><i class="fas fa-book"></i> 03 Lessons</span>
+                                    <span><i class="fas fa-clipboard-check"></i> Assignments</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card upcoming-card">
+                    <div class="card-header">
+                        <h2>Upcoming Lesson</h2>
+                    </div>
+                    <div class="upcoming-list">
+                        <div class="upcoming-item">
+                            <div class="upcoming-icon">
+                                <i class="fas fa-graduation-cap"></i>
+                            </div>
+                            <div class="upcoming-info">
+                                <h4>UX Design Fundamentals</h4>
+                                <p>5:30pm</p>
+                            </div>
+                            <button class="join-btn">Join</button>
+                        </div>
+                        <div class="upcoming-item">
+                            <div class="upcoming-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="upcoming-info">
+                                <h4>Interaction Design</h4>
+                                <p>9:00pm</p>
+                            </div>
+                            <button class="join-btn secondary">Join</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
